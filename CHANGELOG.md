@@ -8,6 +8,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.28] - 2026-12-13
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-13). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -281,7 +295,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/chatbot/compare/v1.1.27...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/chatbot/compare/v1.1.28...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.0.1
 [1.1.9]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.9
 
@@ -312,3 +326,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [1.1.25]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.25
 [1.1.26]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.26
 [1.1.27]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.27
+[1.1.28]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.28
