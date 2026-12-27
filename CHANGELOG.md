@@ -15,6 +15,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.29] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Load the package root in plain Node ESM and CommonJS without a CSS loader,
     while retaining both browser CSS Modules (#47).
   - Restored keyboard input for empty chatbot drafts while keeping Send disabled until the message contains non-whitespace text.
@@ -297,7 +311,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/chatbot/compare/v1.1.28...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/chatbot/compare/v1.1.29...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.0.1
 [1.1.9]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.9
 
@@ -329,3 +343,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [1.1.26]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.26
 [1.1.27]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.27
 [1.1.28]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.28
+[1.1.29]: https://github.com/Plasius-LTD/chatbot/releases/tag/v1.1.29
