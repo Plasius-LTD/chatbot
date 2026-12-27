@@ -19,9 +19,19 @@ npm install @plasius/chatbot
 
 ## Module formats
 
-This package publishes dual ESM and CJS artifacts.
-When CJS output is emitted under `dist-cjs/*.js` with `type: module`, `dist-cjs/package.json` is generated with `{ "type": "commonjs" }` to ensure Node `require(...)` compatibility.
+Both `import { ChatBot } from "@plasius/chatbot"` and
+`const { ChatBot } = require("@plasius/chatbot")` use the public package root.
 
+| Host | Style resolution |
+| --- | --- |
+| Plain Node 24+, ESM or CommonJS | Uses the stylesheet's original class names for server markup. No CSS loader or hook is required. Node does not inject styles. |
+| CSS Modules web bundler | Resolve package imports with the `browser`, `module` or default condition. Each format loads its original CSS Module. |
+| Hydrated server rendering | Bundle the component on both sides with matching CSS Modules settings. Use the stylesheet condition on both builds when the client generates scoped names. |
+
+For example, Vite SSR can bundle the package with
+`ssr.noExternal: ["@plasius/chatbot"]` and the `module` condition. Avoid
+pairing unbundled Node markup with differently hashed browser classes. A
+server using local selector names must deliver CSS with matching names.
 
 ## Usage
 
@@ -107,8 +117,10 @@ MIT
 ## Release integrity
 
 CI keeps the administrative contributor registry outside Git and npm package
-artifacts using exact, case-normalised path checks. CI runs on approved
-self-hosted runners for same-repository pull requests and `main`; fork PR code
-is denied. Release preparation and npm publication use the GitHub-hosted
-`production` job and the exact-main admission described above.
+artifacts using exact, case-normalised path checks. Same-repository pull
+requests targeting `main` run CI on GitHub-hosted `ubuntu-latest` runners.
+Pushes to `main` use approved self-hosted Linux x64 runners. Both CI jobs
+skip fork pull requests. Release preparation and npm publication use
+GitHub-hosted jobs with the `production` environment and the exact-main
+checks described above.
 <!-- END PLASIUS RELEASE INTEGRITY -->

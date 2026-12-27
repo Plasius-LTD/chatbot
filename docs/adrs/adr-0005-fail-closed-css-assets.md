@@ -68,3 +68,10 @@ the `production` environment and npm OIDC. Verify actual registry assets and
 provenance. A bad release is handled by the existing approved corrective-release
 process or consumer pinning; do not bypass asset checks or rewrite versions.
 The separate public-restoration Task #29 keeps its own completion prerequisites.
+
+## Node entry assets (#47)
+
+Both output directories must also include the native class map
+`styles/chatbot.node.js`. Reject a missing map during package admission.
+Keep the stylesheet files and the CommonJS metadata mandatory regardless
+of the current host's resolver conditions.

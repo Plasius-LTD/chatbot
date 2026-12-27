@@ -11,6 +11,14 @@ if (!fs.existsSync(distCjsDir)) {
 }
 
 const distCjsPackageJson = {
+  "imports": {
+    "#chatbot.module.css": {
+      "browser": "./styles/chatbot.module.css",
+      "module": "./styles/chatbot.module.css",
+      "node": "./styles/chatbot.node.js",
+      "default": "./styles/chatbot.module.css"
+    }
+  },
   type: "commonjs",
 };
 
