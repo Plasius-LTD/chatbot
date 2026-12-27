@@ -72,6 +72,14 @@
   "sideEffects": [
     "*.css"
   ],
+  "imports": {
+    "#chatbot.module.css": {
+      "browser": "./dist/styles/chatbot.module.css",
+      "module": "./dist/styles/chatbot.module.css",
+      "node": "./dist/styles/chatbot.node.js",
+      "default": "./dist/styles/chatbot.module.css"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

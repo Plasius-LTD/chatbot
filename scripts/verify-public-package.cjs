@@ -23,6 +23,8 @@ function main(root = process.cwd()) {
   ensureTarballIncludes(paths, "dist-cjs/package.json");
   ensureTarballIncludes(paths, "dist/styles/chatbot.module.css");
   ensureTarballIncludes(paths, "dist-cjs/styles/chatbot.module.css");
+  ensureTarballIncludes(paths, "dist/styles/chatbot.node.js");
+  ensureTarballIncludes(paths, "dist-cjs/styles/chatbot.node.js");
 
   const forbiddenTarballPathPatterns = [
     {

@@ -26,6 +26,9 @@ function ready() {
   const root = fixture();
   copyCssAssets("dist", root);
   copyCssAssets("dist-cjs", root);
+  for (const output of ["dist", "dist-cjs"]) {
+    writeFileSync(join(root, output, "styles/chatbot.node.js"), "export default { chatbot: 'chatbot' };");
+  }
   return root;
 }
 beforeEach(() => { vi.spyOn(console, "log").mockImplementation(() => {}); vi.spyOn(console, "error").mockImplementation(() => {}); });
@@ -71,6 +74,11 @@ describe("public package validation", () => {
     const root = ready();
     rmSync(join(root, output, "styles/chatbot.module.css"));
     expect(() => verifyPackage(root)).toThrow(`${output}/styles/chatbot.module.css`);
+  });
+  it.each(["dist", "dist-cjs"])("rejects a missing packed %s native class map", (output) => {
+    const root = ready();
+    rmSync(join(root, output, "styles/chatbot.node.js"));
+    expect(() => verifyPackage(root)).toThrow(`${output}/styles/chatbot.node.js`);
   });
   it("rejects CSS omitted by package files and missing packaged CommonJS metadata", () => {
     const root = ready();

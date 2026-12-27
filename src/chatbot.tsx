@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { EmojiClickData } from "emoji-picker-react";
 import { FaPaperPlane, FaSmile } from "react-icons/fa";
-import styles from "./styles/chatbot.module.css";
+import styles from "#chatbot.module.css";
 import {
   ChatbotClientError,
   getChatbotUsage,
