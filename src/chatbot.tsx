@@ -149,6 +149,7 @@ export default function ChatBot(
     state === "signed_out" ||
     state === "limit_reached" ||
     !input.trim();
+  const composerDisabled = state === "ready" ? isSending : sendDisabled;
 
   const handleEmojiClick = (emojiData: EmojiClickData): void => {
     setInput((prev) => prev + (emojiData.emoji ?? ""));
@@ -276,7 +277,7 @@ export default function ChatBot(
         <input
           type="text"
           value={input}
-          disabled={sendDisabled}
+          disabled={composerDisabled}
           onChange={(event) => setInput(event.target.value)}
           onKeyUp={async (event) => {
             if (event.key === "Enter" && !event.shiftKey) {

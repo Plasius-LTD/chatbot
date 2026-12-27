@@ -15,7 +15,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Restored keyboard input for empty chatbot drafts while keeping Send disabled until the message contains non-whitespace text.
 
 - **Security**
   - (placeholder)

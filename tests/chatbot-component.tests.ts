@@ -68,6 +68,43 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+describe("ChatBot composer", () => {
+  it("allows an empty draft after loading but only submits nonblank text", async () => {
+    const fetchMock = readyFetch();
+    render(React.createElement(ChatBot, { bootstrapCsrf: false, fetchFn: fetchMock }));
+    const input = screen.getByRole("textbox");
+    const send = screen.getByRole("button", { name: "Send message" });
+
+    expect(input).toHaveProperty("disabled", true);
+    await screen.findByText("0/10 used");
+    input.focus();
+    expect(document.activeElement).toBe(input);
+    expect(send).toHaveProperty("disabled", true);
+
+    fireEvent.change(input, { target: { value: "   " } });
+    expect(input).toHaveProperty("disabled", false);
+    expect(send).toHaveProperty("disabled", true);
+    fireEvent.keyUp(input, { key: "Enter" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(input, { target: { value: "  hello  " } });
+    expect(send).toHaveProperty("disabled", false);
+    fireEvent.keyUp(input, { key: "Enter" });
+    expect(input).toHaveProperty("disabled", true);
+    expect(send).toHaveProperty("disabled", true);
+    fireEvent.keyUp(input, { key: "Enter" });
+    await screen.findByText("assistant reply");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body)).message).toBe("hello");
+
+    expect(input).toHaveProperty("value", "");
+    expect(input).toHaveProperty("disabled", false);
+    expect(send).toHaveProperty("disabled", true);
+    fireEvent.change(input, { target: { value: "follow-up" } });
+    expect(send).toHaveProperty("disabled", false);
+  });
+});
+
 describe("ChatBot component translations", () => {
   it("loads usage and sends messages with translated defaults", async () => {
     const fetchMock = readyFetch();
@@ -156,6 +193,7 @@ describe("ChatBot component translations", () => {
     );
 
     expect(await screen.findByText("Translated sign-in start")).toBeTruthy();
+    expect(screen.getByRole("textbox")).toHaveProperty("disabled", true);
     expect(onAuthRequired).toHaveBeenCalledTimes(1);
   });
 
@@ -167,6 +205,7 @@ describe("ChatBot component translations", () => {
     render(React.createElement(ChatBot, { fetchFn: fetchMock }));
 
     expect(await screen.findByText("Demo limit reached (10/10 messages).")).toBeTruthy();
+    expect(screen.getByRole("textbox")).toHaveProperty("disabled", true);
     expect(screen.getByRole("button", { name: "Open emoji picker" })).toHaveProperty(
       "disabled",
       true
@@ -179,6 +218,7 @@ describe("ChatBot component translations", () => {
     render(React.createElement(ChatBot, { fetchFn: fetchMock }));
 
     expect(await screen.findByText("Failed to load chatbot.")).toBeTruthy();
+    expect(screen.getByRole("textbox")).toHaveProperty("disabled", true);
   });
 
   it("handles translated send errors for auth and limits", async () => {

@@ -29,6 +29,14 @@ When CJS output is emitted under `dist-cjs/*.js` with `type: module`, `dist-cjs/
 import { ChatBot } from "@plasius/chatbot";
 ```
 
+### Keyboard input
+
+When usage permits a message, Tab focuses the empty composer. Type a draft
+and press Enter or select Send. Blank or whitespace-only drafts cannot be
+sent. The field stays disabled while checking access or sending, when signed
+out, and when the quota is exhausted. After a reply, you can start another
+draft if quota remains.
+
 ### Translations
 
 The chatbot ships `en-GB` UI and client-error defaults resolved through
